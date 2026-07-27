@@ -21,7 +21,7 @@ function VideoGrid({ videos, isSecond }: { videos: typeof listOneVideos; isSecon
     <div className={gridClass}>
       {videos.map((video) => (
         <div key={video.id} className="group block w-full text-left">
-          <div className={cn('relative mb-4 overflow-hidden rounded-2xl border border-white/10 bg-card', video.portrait ? 'aspect-[9/16]' : 'aspect-video')}>
+          <div className={cn('relative mb-4 overflow-hidden rounded-2xl bg-card [filter:drop-shadow(0_0_18px_rgba(220,38,38,0.55))]', video.portrait ? 'aspect-[9/16]' : 'aspect-video')}>
             <CustomVideoPlayer
               src={video.videoSrc}
               title={video.title}
