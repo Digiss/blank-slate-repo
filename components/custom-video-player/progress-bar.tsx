@@ -122,7 +122,7 @@ export function ProgressBar({
         onTouchStart={handleTouchStart}
         onClick={handleClick}
         className={cn(
-          'relative h-1.5 w-full cursor-pointer rounded-full bg-white/15 transition-[height] duration-200 hover:h-2.5',
+          'relative h-1.5 w-full cursor-pointer rounded-full bg-foreground/15 transition-[height] duration-200 hover:h-2.5',
           isDragging && 'h-2.5',
         )}
       >
