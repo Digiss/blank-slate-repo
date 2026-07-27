@@ -178,7 +178,7 @@ export function CustomVideoPlayer({
 
       {/* Loading spinner */}
       {isLoading && (
-        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/30">
+        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-background/30">
           <Loader2 className="h-10 w-10 animate-spin text-primary" />
         </div>
       )}
