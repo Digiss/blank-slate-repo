@@ -127,9 +127,15 @@ export function CustomVideoPlayer({
           e.preventDefault()
           void toggleFullscreen()
           break
+        case 'Escape':
+          if (isFullscreen) {
+            e.preventDefault()
+            void toggleFullscreen()
+          }
+          break
       }
     },
-    [togglePlay, skip, changeVolume, toggleMute, toggleFullscreen, isHovered, containerRef],
+    [togglePlay, skip, changeVolume, toggleMute, toggleFullscreen, isFullscreen, isHovered, containerRef],
   )
 
   useEffect(() => {
