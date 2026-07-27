@@ -17,7 +17,7 @@ export function PlaybackSpeed({ speed, onCycle, className }: PlaybackSpeedProps)
       onClick={onCycle}
       aria-label={`Playback speed: ${speed}x`}
       className={cn(
-        'flex h-8 min-w-[3rem] items-center justify-center rounded-md px-1.5 font-display text-xs font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-white/10 hover:text-primary',
+        'flex h-8 min-w-[3rem] items-center justify-center rounded-md px-1.5 font-display text-xs font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-foreground/10 hover:text-primary',
         className,
       )}
     >
