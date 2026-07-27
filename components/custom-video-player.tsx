@@ -222,8 +222,8 @@ export function CustomVideoPlayer({
 
             <div className="ml-2 flex items-center gap-1.5 text-xs font-medium tabular-nums text-foreground/90 sm:text-sm">
               <span>{formatTime(currentTime)}</span>
-              <span className="text-white/40">/</span>
-              <span className="text-white/60">{formatTime(duration)}</span>
+              <span className="text-foreground/40">/</span>
+              <span className="text-foreground/60">{formatTime(duration)}</span>
             </div>
           </div>
 
