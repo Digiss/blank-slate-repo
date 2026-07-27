@@ -163,7 +163,7 @@ export function CustomVideoPlayer({
       onClick={handleContainerClick}
       onDoubleClick={handleDoubleClick}
       className={cn(
-        'group relative isolate w-full overflow-hidden rounded-2xl bg-black outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
+        'group relative isolate w-full overflow-hidden rounded-2xl bg-background outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
         className,
       )}
     >
