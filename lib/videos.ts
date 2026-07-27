@@ -18,6 +18,7 @@ export type Video = {
   creator: string
   category: Category
   videoSrc: string
+  portrait?: boolean
 }
 
 export const listOneVideos: Video[] = [
@@ -59,6 +60,7 @@ export const listTwoVideos: Video[] = [
     creator: '',
     category: 'Gameplay',
     videoSrc: '/assets/video5.mp4',
+    portrait: true,
   },
   {
     id: '6',
@@ -66,6 +68,7 @@ export const listTwoVideos: Video[] = [
     creator: '',
     category: 'Gameplay',
     videoSrc: '/assets/video6.mp4',
+    portrait: true,
   },
   {
     id: '7',
