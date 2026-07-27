@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 type PlayPauseButtonProps = {
   isPlaying: boolean
-  onToggle: () => void
+  onToggle: (e?: React.MouseEvent<HTMLButtonElement>) => void
   variant?: 'center' | 'control'
   className?: string
 }
