@@ -30,6 +30,7 @@ export function CustomVideoPlayer({
   previewMode = false,
 }: CustomVideoPlayerProps) {
   const [isHovered, setIsHovered] = useState(false)
+  const [hasEverPlayed, setHasEverPlayed] = useState(false)
   const { videoRef, containerRef, state, actions } = useVideoPlayer(
     muted,
     loop,
@@ -99,6 +100,10 @@ export function CustomVideoPlayer({
   )
 
   useEffect(() => {
+    if (isPlaying && !hasEverPlayed) setHasEverPlayed(true)
+  }, [isPlaying, hasEverPlayed])
+
+  useEffect(() => {
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [handleKeyDown])
@@ -162,7 +167,7 @@ export function CustomVideoPlayer({
         className={cn(
           'absolute inset-x-3 bottom-3 z-30 flex items-center justify-between gap-3 transition-opacity duration-300 sm:inset-x-4 sm:bottom-4',
           'rounded-xl border border-white/10 bg-black/30 px-4 py-3 shadow-lg backdrop-blur-md supports-[backdrop-filter]:bg-black/25',
-          isControlsVisible || !isPlaying ? 'opacity-100' : 'opacity-0',
+          hasEverPlayed && (isControlsVisible || !isPlaying) ? 'opacity-100' : 'opacity-0',
           'pointer-events-auto',
         )}
       >
