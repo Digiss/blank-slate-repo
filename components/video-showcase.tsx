@@ -22,9 +22,9 @@ function VideoGrid({ videos, isSecond }: { videos: typeof listOneVideos; isSecon
       {videos.map((video) => (
         <div key={video.id} className="group block w-full text-left">
           <div className="relative mb-4 aspect-video overflow-hidden rounded-2xl border border-white/10 bg-card">
-            <video
+            <CustomVideoPlayer
               src={video.videoSrc}
-              controls
+              title={video.title}
               className="absolute inset-0 h-full w-full"
             />
           </div>
