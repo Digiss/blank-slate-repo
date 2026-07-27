@@ -128,7 +128,7 @@ export function ProgressBar({
       >
         {/* Buffer bar */}
         <div
-          className="absolute inset-y-0 left-0 rounded-full bg-white/10"
+          className="absolute inset-y-0 left-0 rounded-full bg-foreground/10"
           style={{ width: `${bufferProgress * 100}%` }}
         />
 
