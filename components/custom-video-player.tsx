@@ -4,13 +4,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-import { FullscreenButton } from './custom-video-player/fullscreen-button'
 import { PlayPauseButton } from './custom-video-player/play-pause-button'
-import { PlaybackSpeed } from './custom-video-player/playback-speed'
-import { ProgressBar } from './custom-video-player/progress-bar'
 import { useVideoPlayer } from './custom-video-player/use-video-player'
 import { VolumeControl } from './custom-video-player/volume-control'
-import { formatTime } from './custom-video-player/utils'
 
 type CustomVideoPlayerProps = {
   src: string
@@ -43,13 +39,8 @@ export function CustomVideoPlayer({
 
   const {
     isPlaying,
-    currentTime,
-    duration,
     volume,
     isMuted,
-    isFullscreen,
-    playbackRate,
-    buffered,
     isLoading,
     isControlsVisible,
     showCenterPlay,
@@ -57,32 +48,20 @@ export function CustomVideoPlayer({
 
   const {
     togglePlay,
-    skip,
     setVolume,
     toggleMute,
     changeVolume,
-    toggleFullscreen,
-    cyclePlaybackRate,
-    seek,
     showControls,
     hideControls,
   } = actions
 
   const handleContainerClick = useCallback(
     (e: React.MouseEvent) => {
-      // Prevent triggering play when clicking controls
+      // Evita alternar play ao clicar nos controles
       if ((e.target as HTMLElement).closest('[data-slot="controls"]')) return
       togglePlay()
     },
     [togglePlay],
-  )
-
-  const handleDoubleClick = useCallback(
-    (e: React.MouseEvent) => {
-      if ((e.target as HTMLElement).closest('[data-slot="controls"]')) return
-      void toggleFullscreen()
-    },
-    [toggleFullscreen],
   )
 
   const handleKeyDown = useCallback(
@@ -91,7 +70,7 @@ export function CustomVideoPlayer({
       const isInside = containerRef.current?.contains(active) ?? false
       if (!isInside && !isHovered) return
 
-      // Ignore if user is typing in an input
+      // Ignora se o usuário estiver digitando em um campo
       if (active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement) return
 
       switch (e.key) {
@@ -100,14 +79,6 @@ export function CustomVideoPlayer({
         case 'K':
           e.preventDefault()
           togglePlay()
-          break
-        case 'ArrowLeft':
-          e.preventDefault()
-          skip(-5)
-          break
-        case 'ArrowRight':
-          e.preventDefault()
-          skip(5)
           break
         case 'ArrowUp':
           e.preventDefault()
@@ -122,20 +93,9 @@ export function CustomVideoPlayer({
           e.preventDefault()
           toggleMute()
           break
-        case 'f':
-        case 'F':
-          e.preventDefault()
-          void toggleFullscreen()
-          break
-        case 'Escape':
-          if (isFullscreen) {
-            e.preventDefault()
-            void toggleFullscreen()
-          }
-          break
       }
     },
-    [togglePlay, skip, changeVolume, toggleMute, toggleFullscreen, isFullscreen, isHovered, containerRef],
+    [togglePlay, changeVolume, toggleMute, isHovered, containerRef],
   )
 
   useEffect(() => {
@@ -148,7 +108,7 @@ export function CustomVideoPlayer({
       ref={containerRef}
       tabIndex={0}
       role="application"
-      aria-label={title ? `Video player: ${title}` : 'Video player'}
+      aria-label={title ? `Player de vídeo: ${title}` : 'Player de vídeo'}
       onMouseEnter={() => {
         setIsHovered(true)
         showControls()
@@ -161,7 +121,6 @@ export function CustomVideoPlayer({
         hideControls()
       }}
       onClick={handleContainerClick}
-      onDoubleClick={handleDoubleClick}
       className={cn(
         'group relative isolate w-full overflow-hidden rounded-2xl bg-background outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
         className,
@@ -197,51 +156,24 @@ export function CustomVideoPlayer({
         </div>
       )}
 
-      {/* Bottom gradient + controls */}
+      {/* Controles glassmorphism */}
       <div
         data-slot="controls"
         className={cn(
-          'absolute inset-x-0 bottom-0 z-30 flex flex-col justify-end transition-opacity duration-300',
-          'bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-3 pt-16 sm:px-5 sm:pb-4',
+          'absolute inset-x-3 bottom-3 z-30 flex items-center justify-between gap-3 transition-opacity duration-300 sm:inset-x-4 sm:bottom-4',
+          'rounded-xl border border-white/10 bg-black/30 px-4 py-3 shadow-lg backdrop-blur-md supports-[backdrop-filter]:bg-black/25',
           isControlsVisible || !isPlaying ? 'opacity-100' : 'opacity-0',
           'pointer-events-auto',
         )}
       >
-        <div className="mb-3">
-          <ProgressBar
-            currentTime={currentTime}
-            duration={duration}
-            buffered={buffered}
-            onSeek={seek}
-          />
-        </div>
+        <PlayPauseButton isPlaying={isPlaying} onToggle={togglePlay} />
 
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1">
-            <PlayPauseButton isPlaying={isPlaying} onToggle={togglePlay} />
-
-            <div className="ml-2 flex items-center gap-1.5 text-xs font-medium tabular-nums text-foreground/90 sm:text-sm">
-              <span>{formatTime(currentTime)}</span>
-              <span className="text-foreground/40">/</span>
-              <span className="text-foreground/60">{formatTime(duration)}</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-0.5 sm:gap-1">
-            <VolumeControl
-              volume={volume}
-              isMuted={isMuted}
-              onToggleMute={toggleMute}
-              onVolumeChange={setVolume}
-            />
-
-            {!previewMode && (
-              <PlaybackSpeed speed={playbackRate} onCycle={cyclePlaybackRate} />
-            )}
-
-            <FullscreenButton isFullscreen={isFullscreen} onToggle={toggleFullscreen} />
-          </div>
-        </div>
+        <VolumeControl
+          volume={volume}
+          isMuted={isMuted}
+          onToggleMute={toggleMute}
+          onVolumeChange={setVolume}
+        />
       </div>
     </div>
   )
