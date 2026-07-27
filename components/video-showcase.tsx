@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { listOneVideos, listTwoVideos, categories, type Category } from '@/lib/videos'
+import { CustomVideoPlayer } from '@/components/custom-video-player'
 import { cn } from '@/lib/utils'
 import { Reveal } from '@/components/reveal'
 
