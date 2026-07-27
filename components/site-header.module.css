@@ -1,0 +1,11 @@
+.header {
+  /* Override the display font variable used by the project's utilities
+     to point to Montserrat loaded via the component's font variable. */
+  --font-bembo: var(--font-montserrat);
+}
+
+/* In case utilities rely on a --font-display variable, ensure it references the
+   display font variable. */
+.header {
+  --font-display: var(--font-bembo);
+}
