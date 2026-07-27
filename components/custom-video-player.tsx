@@ -5,10 +5,8 @@ import { Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 import { PlayPauseButton } from './custom-video-player/play-pause-button'
-import { ProgressBar } from './custom-video-player/progress-bar'
 import { useVideoPlayer } from './custom-video-player/use-video-player'
 import { VolumeControl } from './custom-video-player/volume-control'
-import { formatTime } from './custom-video-player/utils'
 
 type CustomVideoPlayerProps = {
   src: string
@@ -41,11 +39,8 @@ export function CustomVideoPlayer({
 
   const {
     isPlaying,
-    currentTime,
-    duration,
     volume,
     isMuted,
-    buffered,
     isLoading,
     isControlsVisible,
     showCenterPlay,
@@ -165,36 +160,20 @@ export function CustomVideoPlayer({
       <div
         data-slot="controls"
         className={cn(
-          'absolute inset-x-3 bottom-3 z-30 flex flex-col gap-3 transition-opacity duration-300 sm:inset-x-4 sm:bottom-4',
+          'absolute inset-x-3 bottom-3 z-30 flex items-center justify-between gap-3 transition-opacity duration-300 sm:inset-x-4 sm:bottom-4',
           'rounded-xl border border-white/10 bg-black/30 px-4 py-3 shadow-lg backdrop-blur-md supports-[backdrop-filter]:bg-black/25',
           isControlsVisible || !isPlaying ? 'opacity-100' : 'opacity-0',
           'pointer-events-auto',
         )}
       >
-        <ProgressBar
-          currentTime={currentTime}
-          duration={duration}
-          buffered={buffered}
+        <PlayPauseButton isPlaying={isPlaying} onToggle={togglePlay} />
+
+        <VolumeControl
+          volume={volume}
+          isMuted={isMuted}
+          onToggleMute={toggleMute}
+          onVolumeChange={setVolume}
         />
-
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <PlayPauseButton isPlaying={isPlaying} onToggle={togglePlay} />
-
-            <div className="flex items-center gap-1.5 text-xs font-medium tabular-nums text-foreground/90 sm:text-sm">
-              <span>{formatTime(currentTime)}</span>
-              <span className="text-foreground/40">/</span>
-              <span className="text-foreground/60">{formatTime(duration)}</span>
-            </div>
-          </div>
-
-          <VolumeControl
-            volume={volume}
-            isMuted={isMuted}
-            onToggleMute={toggleMute}
-            onVolumeChange={setVolume}
-          />
-        </div>
       </div>
     </div>
   )
