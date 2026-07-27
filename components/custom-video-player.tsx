@@ -182,8 +182,8 @@ export function CustomVideoPlayer({
         <div className="absolute inset-0 z-10 flex items-center justify-center">
           <PlayPauseButton
             isPlaying={isPlaying}
-            onToggle={(e) => {
-              e?.stopPropagation?.()
+            onToggle={(e?: React.MouseEvent<HTMLButtonElement>) => {
+              e?.stopPropagation()
               togglePlay()
             }}
             variant="center"
