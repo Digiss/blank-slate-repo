@@ -117,21 +117,6 @@ export function SiteHeader() {
             </button>
           ))}
         </nav>
-
-        <div className="hidden items-center gap-4 lg:flex">
-          {socialLinks.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-display text-xs font-medium uppercase tracking-wide text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {l.label.slice(0, 3)}
-              <span className="text-[10px]">↗</span>
-            </a>
-          ))}
-        </div>
       </div>
     </header>
   )

@@ -48,7 +48,9 @@ export function HeroSection() {
           <div className="w-full items-center justify-items-center gap-8 text-center">
             <div
               className="transition-transform duration-100 ease-out lg:col-span-7 relative"
-              style={{ transform: `translateY(${scrollY * 0.3}px)` }}
+              style={{
+                transform: `translateY(calc(${scrollY * 0.3}px - 50px))`,
+              }}
             >
               <p className="mb-6 font-display text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
                 Video editing for creators
@@ -62,7 +64,7 @@ export function HeroSection() {
                 the audience.
               </h1>
 
-              <div
+              <div  
                 aria-hidden="true"
                 className="absolute left-1/2 top-full -translate-x-1/2 mt-[100px] h-208 w-[2000px] rounded-full blur-3xl pointer-events-none"
                 style={{

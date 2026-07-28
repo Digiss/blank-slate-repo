@@ -10,18 +10,35 @@ export default function Page() {
       <SiteHeader />
       <HeroSection />
 
-      <section
+     <section
         id="orcamento"
         className="border-t border-white/10 bg-background px-6 py-16 lg:px-20"
       >
         <div className="mx-auto flex max-w-7xl flex-col items-center text-center">
           <div className="flex flex-col items-center gap-8">
-            <div className="mt-[-40px] flex flex-col items-center gap-3 sm:flex-row">
+            <div className="mt-[-150px] flex flex-col items-center gap-3 sm:flex-row">
               <a
-                href="#contato"
-                className="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-3 font-display text-xs font-medium uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground hover:bg-white/10"
+                href="https://x.com/Digisssseditor"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  inline-flex items-center justify-center gap-2
+                  rounded-full
+                  border border-white/20
+                  bg-white/5
+                  px-10 py-4
+                  font-['Montserrat'] text-2xl font-semibold
+                  text-white
+                  backdrop-blur-xl
+                  shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_8px_32px_rgba(0,0,0,0.18)]
+                  transition-all duration-300
+                  hover:bg-white/10
+                  hover:border-white/30
+                  hover:scale-[1.03]
+                  active:scale-[0.98]
+                "
               >
-                Request a quote
+                DM me on <span className="text-2xl font-bold">𝕏</span>
               </a>
             </div>
           </div>
