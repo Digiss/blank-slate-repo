@@ -16,7 +16,7 @@ const roboto = Roboto({
 })
 
 export const metadata: Metadata = {
-  title: 'PixelCut — Video Editing Portfolio',
+  title: 'Digis — Video Editing',
   description:
     'Video editing portfolio for content creators: gaming, Minecraft, Roblox, documentaries, shorts, and more.',
   generator: 'v0.app',
