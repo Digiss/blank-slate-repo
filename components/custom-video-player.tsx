@@ -19,6 +19,8 @@ type CustomVideoPlayerProps = {
   previewMode?: boolean
 }
 
+const MOCK_YOUTUBE_URL = 'https://www.youtube.com/embed/eKs5x77twE0?si=XGPseK-FfxlXWv97'
+
 export function CustomVideoPlayer({
   src,
   title,
@@ -31,6 +33,7 @@ export function CustomVideoPlayer({
 }: CustomVideoPlayerProps) {
   const [isHovered, setIsHovered] = useState(false)
   const [hasEverPlayed, setHasEverPlayed] = useState(false)
+  const shouldUseYoutubeEmbed = src.split('/').pop() === 'video2.mp4'
   const { videoRef, containerRef, state, actions } = useVideoPlayer(
     muted,
     loop,
@@ -131,24 +134,35 @@ export function CustomVideoPlayer({
         className,
       )}
     >
-      <video
-        ref={videoRef}
-        src={src}
-        poster={poster}
-        preload="metadata"
-        playsInline
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+      {shouldUseYoutubeEmbed ? (
+        <iframe
+          src={MOCK_YOUTUBE_URL}
+          title={title ? `YouTube: ${title}` : 'Vídeo do YouTube'}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          className="absolute inset-0 h-full w-full border-0"
+        />
+      ) : (
+        <video
+          ref={videoRef}
+          src={src}
+          poster={poster}
+          preload="metadata"
+          playsInline
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
 
       {/* Loading spinner */}
-      {isLoading && (
+      {!shouldUseYoutubeEmbed && isLoading && (
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-background/30">
           <Loader2 className="h-10 w-10 animate-spin text-primary" />
         </div>
       )}
 
       {/* Center play button */}
-      {(showCenterPlay || (!isPlaying && isHovered)) && (
+      {!shouldUseYoutubeEmbed && (showCenterPlay || (!isPlaying && isHovered)) && (
         <div className="absolute inset-0 z-10 flex items-center justify-center">
           <PlayPauseButton
             isPlaying={isPlaying}
@@ -162,7 +176,7 @@ export function CustomVideoPlayer({
       )}
 
       {/* Controles glassmorphism */}
-      <div
+      {!shouldUseYoutubeEmbed && <div
         data-slot="controls"
         className={cn(
           'absolute inset-x-3 bottom-3 z-30 flex items-center justify-between gap-3 transition-opacity duration-300 sm:inset-x-4 sm:bottom-4',
@@ -179,7 +193,7 @@ export function CustomVideoPlayer({
           onToggleMute={toggleMute}
           onVolumeChange={setVolume}
         />
-      </div>
+      </div>}
     </div>
   )
 }

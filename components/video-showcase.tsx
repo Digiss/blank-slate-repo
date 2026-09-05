@@ -24,13 +24,19 @@ function VideoGrid({ videos, isSecond }: { videos: typeof listOneVideos; isSecon
           <div className={cn('relative mb-4 overflow-hidden rounded-2xl bg-card [filter:drop-shadow(0_0_18px_rgba(220,38,38,0.55))]', video.portrait ? 'aspect-[9/16]' : 'aspect-video')}>
             <CustomVideoPlayer
               src={video.videoSrc}
+              poster={video.thumbnail}
               title={video.title}
               className="absolute inset-0 h-full w-full"
             />
           </div>
 
           <div className="space-y-1">
-            <h3 className="font-display text-base font-medium text-foreground md:text-lg">
+            <h3
+              className={cn(
+                'font-medium text-foreground',
+                isSecond ? 'text-lg md:text-xl' : 'text-2xl md:text-3xl',
+              )}
+            >
               {video.title}
             </h3>
             <p className="line-clamp-2 font-sans text-sm text-muted-foreground">
