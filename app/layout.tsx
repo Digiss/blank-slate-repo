@@ -6,7 +6,7 @@ import './globals.css'
 const cardo = Cardo({
   subsets: ['latin'],
   weight: ['400', '700'],
-  variable: '--font-bembo',
+  variable: '--font-cardo',
 })
 
 const roboto = Roboto({
@@ -18,7 +18,7 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   title: 'Digis | Video Editing',
   description:
-    'Video editing portfolio for content creators: gaming, Minecraft, Roblox, documentaries, shorts, and more.',
+    'Advanced video editor & Motion designer // Educational content, Finance, Vlogs & more',
   generator: 'v0.app',
 }
 

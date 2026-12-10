@@ -1,14 +1,7 @@
 'use client'
 
-import { Check } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Reveal } from '@/components/reveal'
-
-const benefits = [
-  'Always on-time delivery',
-  'Retention-driven storytelling',
-  'Unlimited revisions',
-]
 
 const heroOverlayOpacity = 0.55;
 
@@ -56,7 +49,7 @@ export function HeroSection() {
                 Video editing for creators
               </p>
 
-              <h1 className="font-display whitespace-nowrap text-large font-normal leading-[0.95] tracking-[-0.03em] text-foreground sm:text-7xl md:text-6xl lg:text-[100px]">
+              <h1 className="font-cardo whitespace-nowrap mb-40 text-large font-normal leading-[0.95] tracking-[-0.03em] text-foreground sm:text-7xl md:text-6xl lg:text-[100px]">
                 Videos that{' '}
                 <span className="text-[100px] hero-glow-word text-red-500 drop-shadow-[0_0_10px_#840004] [text-shadow:0_0_5px_#ff4d4d]">
                   hook
@@ -86,18 +79,6 @@ export function HeroSection() {
           </div>
         </Reveal>
 
-        <Reveal delay={120} className="w-full">
-          <ul className="mt-20 flex w-full flex-col sm:flex-row justify-center items-center gap-6 sm:gap-10 border-t border-white/10 pt-10 text-center">
-            {benefits.map((benefit) => (
-              <li key={benefit} className="flex items-center gap-2 text-sm sm:text-base text-white/90">
-                <span className="flex h-13 w-13 items-center justify-center rounded-full bg-primary/45 text-primary">
-                  <Check className="h-8.5 w-8.5" />
-                </span>
-                <span className="font-medium text-2xl">{benefit}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </div>
     </section>
   )

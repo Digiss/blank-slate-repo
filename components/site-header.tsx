@@ -5,19 +5,19 @@ import { Montserrat } from 'next/font/google'
 import styles from './site-header.module.css'
 import { cn } from '@/lib/utils'
 
-type Section = 'home' | 'portfolio' | 'servicos' | 'contato'
+type Section = 'home' | 'portfolio' | 'clients' | 'contato'
 
 const sections: { id: Section; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'portfolio', label: 'Portfolio' },
-  { id: 'servicos', label: 'Services' },
+  { id: 'clients', label: 'Clients' },
   { id: 'contato', label: 'Contact' },
 ]
 
 export const SECTION_SCROLL_POSITIONS: Record<Section, number> = {
   home: 0,
   portfolio: 0,
-  servicos: 0,
+  clients: 0,
   contato: 0,
 }
 
@@ -48,7 +48,7 @@ export function SiteHeader() {
   }
 
   useEffect(() => {
-    const ids: Section[] = ['home', 'portfolio', 'servicos', 'contato']
+    const ids: Section[] = ['home', 'portfolio', 'clients', 'contato']
 
     const onScroll = () => {
       const threshold = window.innerHeight / 3
@@ -83,10 +83,10 @@ export function SiteHeader() {
 
   return (
     <header className={cn(
-      `fixed inset-x-0 top-0 z-50 px-6 py-5 lg:px-20 lg:py-8 ${montserrat.variable}`,
+      `fixed inset-x-0 top-0 z-50 px-6 py-5 backdrop-blur-xl bg-background/5 lg:px-20 lg:py-8 ${montserrat.variable}`,
       styles.header,
     )}>
-      <div className="flex items-center justify-between">
+      <div className="relative z-10 flex items-center justify-between">
         <button
           type="button"
           onClick={() => scrollTo('home')}
@@ -99,7 +99,7 @@ export function SiteHeader() {
           </span>
         </button>
 
-        <nav className="fixed right-6 top-5 z-60 pointer-events-auto flex items-center rounded-full border border-white/10 bg-card px-1 shadow-md backdrop-blur-md md:right-auto md:left-1/2 md:top-8 md:-translate-x-1/2">
+        <nav className="absolute left-1/2 top-1/2 z-60 flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full px-1 pointer-events-auto">
           {sections.map((s) => (
             <button
               key={s.id}
@@ -107,7 +107,7 @@ export function SiteHeader() {
               onClick={() => scrollTo(s.id)}
               aria-current={active === s.id ? 'page' : undefined}
               className={cn(
-                'h-10 rounded-full px-4 font-display text-xs font-medium uppercase tracking-[0.12em] transition-colors',
+                'h-10 rounded-full px-4 font-display text-xs font-medium uppercase tracking-[0.12em] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_3px_0_rgba(255,255,255,0.75)]',
                 active === s.id
                   ? 'bg-primary text-primary-foreground'
                   : 'text-muted-foreground hover:text-foreground',

@@ -22,7 +22,13 @@ export type Video = {
   videoSrc: string
   thumbnail?: string
   portrait?: boolean
+  details?: string[]
 }
+
+const defaultVideoDetails = [
+  'Worked on motion graphics and quality control',
+  'Made in 3 days',
+]
 
 export const listOneVideos: Video[] = [
   {
@@ -30,8 +36,9 @@ export const listOneVideos: Video[] = [
     title: 'Best tools to edit more efficiently',
     creator: '',
     category: 'Talking Head',
-    videoSrc: '/assets/video1.mp4',
-    thumbnail: '/assets/thumbgavin.png',
+    videoSrc: 'https://www.youtube.com/embed/utWXXa83hFA?si=dBiT8eCOP8zOa6TF',
+    thumbnail: 'https://img.youtube.com/vi/utWXXa83hFA/hqdefault.jpg',
+    details: ['Worked on motion graphics, sfx and quality control;', 'Done in 3 days;'],
   },
   {
     id: '2',
@@ -39,22 +46,35 @@ export const listOneVideos: Video[] = [
     creator: '(Made in collaboration with @krsvdedit on X)',
     category: 'Talking Head',
     videoSrc: '/assets/video2.mp4',
+    thumbnail: '/assets/thumbbento.jpg',
+    details: ['Worked on motion graphics and sfx;', 'Done in 3 days;', 'Made in collaboration with @krsvdedit on X;','1 revision;'],
   },
   {
     id: '3',
-    title: 'The Best Way to Scale Your Agency in 2026',
+    title: 'The SIMPLEST day trading strategy',
     creator: '',
     category: 'Talking Head',
-    videoSrc: '/assets/video3.mp4',
-    thumbnail: '/assets/thumbsamu.png',
+    videoSrc: 'https://www.youtube.com/embed/qcscpF6iZgc?si=Ubqc6nElIUEyfTp5',
+    thumbnail: 'https://img.youtube.com/vi/qcscpF6iZgc/hqdefault.jpg',
+    details: ['Done in 1 day;','0 revisions;'],
   },
   {
     id: '4',
-    title: 'How I Got From 0 To $100,000 Reselling Products',
+    title: 'How To Start & Succeed On TikTok Shop in 2026',
     creator: '',
     category: 'Talking Head',
-    videoSrc: '/assets/video1GURU.mp4',
-    thumbnail: '/assets/thumbguru.png',
+    videoSrc: 'https://www.youtube.com/embed/HsbHHhQgTbU?si=glbyk5Q7rDHP7Rw1',
+    thumbnail: 'https://img.youtube.com/vi/HsbHHhQgTbU/hqdefault.jpg',
+    details: ['Done in 2 days;','1 revision;'],
+  },
+  {
+    id: '15',
+    title: "From Dancer to Spider-Man | Tom Holland's full story",
+    creator: '',
+    category: 'Talking Head',
+    videoSrc: 'https://www.youtube.com/embed/e_OuczZvVvg?si=79J-AymX_ar1QARv',
+    thumbnail: 'https://img.youtube.com/vi/e_OuczZvVvg/hqdefault.jpg',
+    details: ['Done in 5 days;','1 revision;'],
   },
 ]
 
@@ -134,6 +154,26 @@ export const listTwoVideos: Video[] = [
     videoSrc: '/assets/video12.mp4',
     portrait: true,
   },
+]
+
+export type ClientChannel = {
+  channelUrl: string
+  description: string
+}
+
+export type YouTubeClient = ClientChannel & {
+  name: string
+  avatarUrl: string
+  subscriberCount: string | null
+}
+
+export const listThreeClients: ClientChannel[] = [
+  { channelUrl: 'https://www.youtube.com/@Revmatchh', description: '' },
+  { channelUrl: 'https://www.youtube.com/@fortheculturefx', description: '' },
+  { channelUrl: 'https://www.youtube.com/@GavinHerman', description: '' },
+  { channelUrl: 'https://www.youtube.com/@BentoBoi', description: '' },
+  { channelUrl: 'https://www.youtube.com/@everfulwholesale', description: '' },
+  { channelUrl: 'https://www.youtube.com/@tedybir', description: '' },
 ]
 
 export const videos: Video[] = [...listOneVideos, ...listTwoVideos]

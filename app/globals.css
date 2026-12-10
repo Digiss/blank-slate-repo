@@ -6,7 +6,7 @@
 
 @theme inline {
   --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bembo), 'Bembo', 'Garamond', Georgia, ui-serif, serif;
+  --font-display: Helvetica, Arial, sans-serif;
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-royal: var(--royal);
@@ -173,6 +173,10 @@
   }
 }
 
+.font-cardo {
+  font-family: var(--font-cardo), 'Cardo', 'Garamond', Georgia, serif;
+}
+
 .reveal-animate {
   opacity: 0;
   transform: translateY(36px);
@@ -204,4 +208,52 @@
 .hero-glow-word {
   animation: hero-glow 2s ease-in-out forwards;
   will-change: filter, text-shadow;
+}
+
+@keyframes clients-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.clients-section {
+  overflow-x: clip;
+}
+
+.clients-marquee {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: visible;
+}
+
+.clients-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: clients-marquee 63s linear infinite;
+  will-change: transform;
+}
+
+.clients-marquee-group {
+  display: flex;
+  gap: -20rem;
+  padding-right: -10rem;
+}
+
+.clients-marquee:focus-within .clients-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee {
+    overflow-x: auto;
+  }
+
+  .clients-marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+
+  .clients-marquee-group[aria-hidden='true'] {
+    display: none;
+  }
 }

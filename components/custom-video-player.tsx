@@ -33,7 +33,10 @@ export function CustomVideoPlayer({
 }: CustomVideoPlayerProps) {
   const [isHovered, setIsHovered] = useState(false)
   const [hasEverPlayed, setHasEverPlayed] = useState(false)
-  const shouldUseYoutubeEmbed = src.split('/').pop() === 'video2.mp4'
+  const isDirectYoutubeEmbed = src.startsWith('https://www.youtube.com/embed/')
+  const shouldUseYoutubeEmbed =
+    isDirectYoutubeEmbed || src.split('/').pop() === 'video2.mp4'
+  const youtubeEmbedSrc = isDirectYoutubeEmbed ? src : MOCK_YOUTUBE_URL
   const { videoRef, containerRef, state, actions } = useVideoPlayer(
     muted,
     loop,
@@ -136,7 +139,7 @@ export function CustomVideoPlayer({
     >
       {shouldUseYoutubeEmbed ? (
         <iframe
-          src={MOCK_YOUTUBE_URL}
+          src={youtubeEmbedSrc}
           title={title ? `YouTube: ${title}` : 'Vídeo do YouTube'}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"

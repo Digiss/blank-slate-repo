@@ -16,7 +16,7 @@ export function SiteFooter() {
             <p className="mb-6 font-display text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
               Contact
             </p>
-            <h2 className="mb-12 font-display text-5xl font-bold leading-[0.9] tracking-[-0.03em] text-foreground md:text-7xl lg:text-8xl">
+            <h2 className="font-cardo mb-12 text-5xl font-bold leading-[0.9] tracking-[-0.03em] text-foreground md:text-7xl lg:text-8xl">
               Let’s build
               <br />
               something together.

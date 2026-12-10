@@ -1,27 +1,82 @@
 'use client'
 
-import { useState } from 'react'
-import { listOneVideos, listTwoVideos, categories, type Category } from '@/lib/videos'
+import { useEffect, useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { listOneVideos } from '@/lib/videos'
 import { CustomVideoPlayer } from '@/components/custom-video-player'
 import { cn } from '@/lib/utils'
 import { Reveal } from '@/components/reveal'
 
-type Filter = 'All' | Category
+type ShowcaseVideo = (typeof listOneVideos)[number]
+type TrackPhase = 'idle' | 'sliding' | 'reset'
 
-const filters: Filter[] = ['All', ...categories]
-
-const INITIAL_VISIBLE = 4
-
-function VideoGrid({ videos, isSecond }: { videos: typeof listOneVideos; isSecond?: boolean }) {
-  const gridClass = isSecond
-    ? 'grid grid-cols-1 items-start gap-x-6 gap-y-6 md:grid-cols-4 md:grid-rows-1'
-    : 'grid grid-cols-1 items-start gap-x-6 gap-y-12 md:grid-cols-2'
-
+function ThumbnailButton({
+  video,
+  active,
+  onClick,
+  disabled,
+  animateScale,
+  className,
+}: {
+  video: ShowcaseVideo
+  active: boolean
+  onClick: () => void
+  disabled: boolean
+  animateScale: boolean
+  className?: string
+}) {
   return (
-    <div className={gridClass}>
+    <button
+      type="button"
+      aria-label={`Selecionar vídeo: ${video.title}`}
+      aria-pressed={active}
+      onClick={onClick}
+      disabled={disabled}
+      style={{
+        transition: animateScale
+          ? 'transform 500ms ease-in-out, scale 500ms ease-in-out, opacity 300ms ease-in-out, border-color 500ms ease-in-out, box-shadow 500ms ease-in-out'
+          : 'none',
+      }}
+      className={cn(
+        'flex w-full flex-col overflow-hidden rounded-xl border bg-black text-left',
+        active
+          ? 'z-10 scale-100 border-white opacity-100'
+          : 'scale-[0.68] border-white/15 opacity-30',
+        disabled && 'pointer-events-none',
+        className,
+      )}
+    >
+      {video.thumbnail ? (
+        <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-zinc-900">
+          <img
+            src={video.thumbnail}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+      ) : (
+        <div className="relative flex aspect-video w-full shrink-0 flex-col items-center justify-center gap-2 bg-gradient-to-br from-red-950 via-zinc-900 to-black p-3 text-center">
+          <span className="font-display text-[9px] uppercase tracking-[0.18em] text-red-300 sm:text-xs">
+            {video.category}
+          </span>
+        </div>
+      )}
+      <span className="flex min-h-10 w-full items-center bg-black px-2 py-2 text-[10px] font-medium leading-tight text-white sm:px-3 sm:text-xs">
+        <span className="line-clamp-2">
+          {video.title}
+        </span>
+      </span>
+    </button>
+  )
+}
+
+function VideoGrid({ videos }: { videos: typeof listOneVideos }) {
+  return (
+    <div className="grid grid-cols-1 items-start gap-x-6 gap-y-12 md:grid-cols-2">
       {videos.map((video) => (
         <div key={video.id} className="group block w-full text-left">
-          <div className={cn('relative mb-4 overflow-hidden rounded-2xl bg-card [filter:drop-shadow(0_0_18px_rgba(220,38,38,0.55))]', video.portrait ? 'aspect-[9/16]' : 'aspect-video')}>
+          <div className={cn('relative mb-4 overflow-hidden rounded-2xl bg-card', video.portrait ? 'aspect-[9/16]' : 'aspect-video')}>
             <CustomVideoPlayer
               src={video.videoSrc}
               poster={video.thumbnail}
@@ -33,8 +88,7 @@ function VideoGrid({ videos, isSecond }: { videos: typeof listOneVideos; isSecon
           <div className="space-y-1">
             <h3
               className={cn(
-                'font-medium text-foreground',
-                isSecond ? 'text-lg md:text-xl' : 'text-2xl md:text-3xl',
+                'font-medium text-foreground text-2xl md:text-3xl',
               )}
             >
               {video.title}
@@ -55,82 +109,163 @@ function VideoGrid({ videos, isSecond }: { videos: typeof listOneVideos; isSecon
 }
 
 export function VideoShowcase() {
-  const [active, setActive] = useState<Filter>('All')
-  const [showAll, setShowAll] = useState(false)
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const [trackIndex, setTrackIndex] = useState(0)
+  const [trackPhase, setTrackPhase] = useState<TrackPhase>('idle')
+  const [transitionDirection, setTransitionDirection] = useState(1)
+  const selectedVideo = listOneVideos[selectedIndex]
+  const thumbnailSlots = Array.from({ length: 9 }, (_, index) => index - 4).map(
+    (offset) => ({
+      offset,
+      video:
+        listOneVideos[
+          (trackIndex + offset + listOneVideos.length) % listOneVideos.length
+        ],
+    }),
+  )
 
-  const filtered =
-    active === 'All'
-      ? listTwoVideos
-      : listTwoVideos.filter((video) => video.category === active)
+  const selectRelativeVideo = (offset: number) => {
+    if (trackPhase !== 'idle' || offset === 0) return
+    setTransitionDirection(offset)
+    setSelectedIndex(
+      (index) => (index + offset + listOneVideos.length) % listOneVideos.length,
+    )
+    setTrackPhase('sliding')
+  }
 
-  const visible = showAll ? filtered : filtered.slice(0, INITIAL_VISIBLE)
-  const hasMore = filtered.length > INITIAL_VISIBLE
+  useEffect(() => {
+    if (trackPhase !== 'reset') return
+
+    const frame = window.requestAnimationFrame(() => setTrackPhase('idle'))
+    return () => window.cancelAnimationFrame(frame)
+  }, [trackPhase])
+
+  const handleTrackTransitionEnd = (
+    event: React.TransitionEvent<HTMLDivElement>,
+  ) => {
+    if (
+      trackPhase !== 'sliding' ||
+      event.target !== event.currentTarget ||
+      event.propertyName !== 'transform'
+    ) {
+      return
+    }
+
+    setTrackIndex(
+      (index) =>
+        (index + transitionDirection + listOneVideos.length) %
+        listOneVideos.length,
+    )
+    setTrackPhase('reset')
+  }
+
+  const isTransitioning = trackPhase !== 'idle'
+  const activeThumbnailOffset =
+    trackPhase === 'sliding'
+      ? transitionDirection
+      : 0
+  const trackTranslateX =
+    trackPhase === 'sliding'
+      ? `${-((2 + transitionDirection) * 100) / 9}%`
+      : '-22.222222%'
 
   return (
     <section
       id="portfolio"
-      className="border-t border-white/10 py-24 md:py-32"
+      className="border-t border-white/0 py-24 md:py-32"
     >
       <Reveal className="mx-auto max-w-7xl px-6 lg:px-20">
-        <div className="mb-14">
-          <p className="mb-4 font-display text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
-            Portfolio
-          </p>
-          <h2 className="font-display text-4xl font-normal tracking-[-0.02em] text-foreground md:text-5xl lg:text-6xl">
-            Recent work.
-          </h2>
-        </div>
+        <div className="grid grid-cols-1 items-start gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8">
+          <div className="mb-4 xl:mb-0">
+            <h2 className="font-display text-6xl font-normal tracking-[0.02em] text-foreground md:text-7xl xl:text-6xl">
+              Main work
+            </h2>
+            <section className="mt-30" aria-live="polite">
+              <h3 className="mb-4 font-display text-xl rgb(61, 61, 61) font-semibold  text-muted-foreground">
+                Details
+              </h3>
+              <ul
+                key={selectedVideo.id}
+                className="list-disc space-y-2 pl-5 text-sm text-muted-foreground marker:text-primary"
+              >
+                {selectedVideo.details?.map((detail) => (
+                  <li key={detail}>{detail}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
 
-        <div className="mb-6">
-          <VideoGrid videos={listOneVideos} />
-        </div>
+          <div className="mb-16 min-w-0 xl:mb-0">
+            <div className="relative mx-auto max-w-5xl px-8">
+              <button
+                type="button"
+                aria-label="Vídeo anterior"
+                onClick={() => selectRelativeVideo(-1)}
+                disabled={isTransitioning}
+                className="absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-background/80 text-foreground transition-colors hover:bg-white/15 disabled:pointer-events-none disabled:opacity-50"
+              >
+                <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+              </button>
 
-        <div className="mb-6 mt-42">
-          <h1 className="mb-6 font-display text-7xl font-normal tracking-[-0.02em] text-foreground md:text-7xl lg:text-7xl">
-            Other niches
-          </h1>
-
-        <div className="mb-6 mt-12">
-          <div className="mb-6 flex flex-wrap gap-3">
-            {filters.map((filter) => {
-              const isActive = active === filter
-              return (
-                <button
-                  key={filter}
-                  type="button"
-                  onClick={() => {
-                    setActive(filter)
-                    setShowAll(false)
-                  }}
+              <div className="overflow-hidden">
+                <div
+                  onTransitionEnd={handleTrackTransitionEnd}
+                  style={{ transform: `translateX(${trackTranslateX})` }}
                   className={cn(
-                    'rounded-full border px-5 py-2 font-display text-xs font-medium uppercase tracking-[0.12em] transition-all duration-300',
-                    isActive
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-white/20 bg-transparent text-muted-foreground hover:border-foreground hover:text-foreground',
+                    'flex w-[180%] items-center',
+                    trackPhase === 'reset'
+                      ? 'transition-none'
+                      : 'transition-transform duration-500 ease-in-out',
                   )}
                 >
-                  {filter}
-                </button>
-              )
-            })}
+                  {thumbnailSlots.map(({ offset, video }) => (
+                    <div key={offset} className="w-[11.111111%] shrink-0 px-1 sm:px-2">
+                      <ThumbnailButton
+                        video={video}
+                        active={offset === activeThumbnailOffset}
+                        onClick={() => selectRelativeVideo(offset)}
+                        disabled={isTransitioning || offset < -2 || offset > 2}
+                        animateScale={trackPhase !== 'reset'}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                aria-label="Próximo vídeo"
+                onClick={() => selectRelativeVideo(1)}
+                disabled={isTransitioning}
+                className="absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-background/80 text-foreground transition-colors hover:bg-white/15 disabled:pointer-events-none disabled:opacity-50"
+              >
+                <ChevronRight aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div
+              className={cn(
+                'mx-auto mt-8 max-w-5xl',
+                trackPhase === 'idle'
+                  ? 'opacity-100 transition-opacity duration-300 ease-in-out'
+                  : 'pointer-events-none opacity-0 transition-none',
+              )}
+            >
+              <div
+                className="relative aspect-video overflow-hidden rounded-2xl bg-card"
+              >
+                <CustomVideoPlayer
+                  key={selectedVideo.id}
+                  src={selectedVideo.videoSrc}
+                  poster={selectedVideo.thumbnail}
+                  title={selectedVideo.title}
+                  className="absolute inset-0 h-full w-full"
+                />
+              </div>
+            </div>
           </div>
-          <VideoGrid videos={visible} isSecond />
         </div>
 
-        {hasMore && !showAll && (
-          <div className="mt-16 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setShowAll(true)}
-              className="rounded-full border border-white/30 bg-transparent px-8 py-3 font-display text-xs font-medium uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground hover:bg-white/10"
-            >
-              Show more
-            </button>
-          </div>
-          
-        )}
-        
-        </div>
       </Reveal>
     </section>
   )

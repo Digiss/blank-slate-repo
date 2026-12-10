@@ -1,7 +1,7 @@
 import { SiteHeader } from '@/components/site-header'
 import { HeroSection } from '@/components/hero-section'
 import { VideoShowcase } from '@/components/video-showcase'
-import { ServicesSection } from '@/components/services-section'
+import { ClientsSection } from '@/components/clients-section'
 import { SiteFooter } from '@/components/site-footer'
 
 export default function Page() {
@@ -16,18 +16,18 @@ export default function Page() {
       >
         <div className="mx-auto flex max-w-7xl flex-col items-center text-center">
           <div className="flex flex-col items-center gap-8">
-            <div className="mt-[-150px] flex flex-col items-center gap-3 sm:flex-row">
+            <div className="mt-[-230px] flex flex-col items-center gap-3 sm:flex-row">
               <a
                 href="https://x.com/Digisssseditor"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="
                   inline-flex items-center justify-center gap-2
-                  rounded-full
+                  rounded-[30px]
                   border border-white/20
                   bg-white/5
-                  px-10 py-4
-                  font-['Montserrat'] text-2xl font-semibold
+                  px-15 py-3
+                  font-['Montserrat'] text-[1.625rem] font-semibold
                   text-white
                   backdrop-blur-xl
                   shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_8px_32px_rgba(0,0,0,0.18)]
@@ -38,7 +38,7 @@ export default function Page() {
                   active:scale-[0.98]
                 "
               >
-                DM me on <span className="text-2xl font-bold">𝕏</span>
+                DM me on <span className="text-[2.625rem] font-bold">𝕏</span>
               </a>
             </div>
           </div>
@@ -46,7 +46,7 @@ export default function Page() {
       </section>
 
       <VideoShowcase />
-      <ServicesSection />
+      <ClientsSection />
       <SiteFooter />
     </main>
   )
