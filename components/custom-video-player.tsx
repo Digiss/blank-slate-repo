@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -21,43 +21,53 @@ type CustomVideoPlayerProps = {
 
 const MOCK_YOUTUBE_URL = 'https://www.youtube.com/embed/eKs5x77twE0?si=XGPseK-FfxlXWv97'
 
-function YouTubeEmbed({ src, title }: { src: string; title?: string }) {
-  const iframeRef = useRef<HTMLIFrameElement>(null)
-  const [isReady, setIsReady] = useState(false)
-  const [hasStarted, setHasStarted] = useState(false)
+function YouTubeEmbed({
+  src,
+  title,
+  poster,
+}: {
+  src: string
+  title?: string
+  poster?: string
+}) {
   const embedUrl = new URL(src)
-  embedUrl.searchParams.set('enablejsapi', '1')
-
-  const handlePlay = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.stopPropagation()
-    iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
-      embedUrl.origin,
-    )
-    setHasStarted(true)
-  }
+  const videoId = embedUrl.pathname.split('/').filter(Boolean).pop()
+  const youtubeUrl = new URL('https://www.youtube.com/watch')
+  if (videoId) youtubeUrl.searchParams.set('v', videoId)
+  const thumbnail =
+    poster ??
+    (videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : undefined)
 
   return (
-    <div className="absolute inset-0 grid place-items-center">
+    <div className="absolute inset-0">
       <iframe
-        ref={iframeRef}
         width={1280}
         height={720}
-        src={embedUrl.toString()}
+        src={src}
         title={title ? `YouTube: ${title}` : 'Vídeo do YouTube'}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen
-        onLoad={() => setIsReady(true)}
-        className="h-[190%] w-[190%] border-0 sm:h-full sm:w-full"
+        className="absolute inset-0 hidden h-full w-full border-0 sm:block"
       />
-      {isReady && !hasStarted && (
-        <button
-          type="button"
-          aria-label="Assistir vídeo"
-          title="Assistir vídeo"
-          onClick={handlePlay}
-          className="absolute left-1/2 top-1/2 z-10 flex h-16 w-24 -translate-x-1/2 -translate-y-1/2 scale-[1.4] items-center justify-center rounded-xl bg-[#f00] text-white transition-colors hover:bg-[#cc0000] active:bg-[#b30000] sm:hidden"
+      <a
+        href={youtubeUrl.toString()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Assistir ${title ?? 'vídeo'} no YouTube em nova aba`}
+        className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden bg-black sm:hidden"
+      >
+        {thumbnail && (
+          <img
+            src={thumbnail}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+        <span
+          aria-hidden="true"
+          className="relative flex h-16 w-24 items-center justify-center rounded-xl bg-[#f00] text-white transition-colors hover:bg-[#cc0000] active:bg-[#b30000]"
         >
           <svg
             aria-hidden="true"
@@ -66,8 +76,8 @@ function YouTubeEmbed({ src, title }: { src: string; title?: string }) {
           >
             <path d="M8 5v14l11-7z" />
           </svg>
-        </button>
-      )}
+        </span>
+      </a>
     </div>
   )
 }
@@ -189,7 +199,7 @@ export function CustomVideoPlayer({
       )}
     >
       {shouldUseYoutubeEmbed ? (
-        <YouTubeEmbed src={youtubeEmbedSrc} title={title} />
+        <YouTubeEmbed src={youtubeEmbedSrc} title={title} poster={poster} />
       ) : (
         <video
           ref={videoRef}
