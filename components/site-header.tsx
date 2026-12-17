@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from 'react'
-import { Montserrat } from 'next/font/google'
 import styles from './site-header.module.css'
 import { cn } from '@/lib/utils'
 
@@ -28,12 +27,6 @@ const socialLinks = [
   { label: 'LinkedIn', href: '#' },
 ]
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-montserrat',
-})
-
 export function SiteHeader() {
   const [active, setActive] = useState<Section>('home')
   const positionsRef = useState(() => ({ ...SECTION_SCROLL_POSITIONS }))[0]
@@ -43,7 +36,11 @@ export function SiteHeader() {
     if (!el) return
 
     const configured = positionsRef[id] ?? 0
-    const top = Math.max(el.offsetTop + configured, 0)
+    const mobileOffset =
+      (id === 'clients' || id === 'portfolio') && window.innerWidth < 640
+        ? -40
+        : 0
+    const top = Math.max(el.offsetTop + configured + mobileOffset, 0)
     window.scrollTo({ top, behavior: 'smooth' })
   }
 
@@ -83,10 +80,10 @@ export function SiteHeader() {
 
   return (
     <header className={cn(
-      `fixed inset-x-0 top-0 z-50 px-6 py-5 backdrop-blur-xl bg-background/5 lg:px-20 lg:py-8 ${montserrat.variable}`,
+      'fixed inset-x-0 top-0 z-50 bg-background/5 px-4 py-4 backdrop-blur-xl sm:px-6 sm:py-5 lg:px-20 lg:py-8',
       styles.header,
     )}>
-      <div className="relative z-10 flex items-center justify-between">
+      <div className="relative z-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="button"
           onClick={() => scrollTo('home')}
@@ -99,7 +96,7 @@ export function SiteHeader() {
           </span>
         </button>
 
-        <nav className="absolute left-1/2 top-1/2 z-60 flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full px-1 pointer-events-auto">
+        <nav className="relative z-60 flex w-full items-center justify-between rounded-full pointer-events-auto sm:absolute sm:left-1/2 sm:top-1/2 sm:w-auto sm:-translate-x-1/2 sm:-translate-y-1/2 sm:justify-center sm:px-1">
           {sections.map((s) => (
             <button
               key={s.id}
@@ -107,7 +104,7 @@ export function SiteHeader() {
               onClick={() => scrollTo(s.id)}
               aria-current={active === s.id ? 'page' : undefined}
               className={cn(
-                'h-10 rounded-full px-4 font-display text-xs font-medium uppercase tracking-[0.12em] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_3px_0_rgba(255,255,255,0.75)]',
+                'h-9 rounded-full px-2 font-display text-[10px] font-medium uppercase tracking-[0.1em] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_3px_0_rgba(255,255,255,0.75)] sm:h-10 sm:px-4 sm:text-xs sm:tracking-[0.12em]',
                 active === s.id
                   ? 'bg-primary text-primary-foreground'
                   : 'text-muted-foreground hover:text-foreground',

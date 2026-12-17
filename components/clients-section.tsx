@@ -30,19 +30,21 @@ function ClientCard({
     <article
       aria-hidden={decorative}
       role="listitem"
-      className="flex min-h-[480px] w-[450px] shrink-0 flex-col items-center rounded-2xl px-[30px] py-12 text-center md:w-[480px]"
+      className="-mr-4 flex min-h-[320px] w-[68vw] max-w-[320px] shrink-0 flex-col items-center rounded-2xl px-4 py-6 text-center sm:min-h-[480px] sm:w-[450px] sm:max-w-none sm:px-[30px] sm:py-12 md:w-[480px]"
     >
       <img
         src={client.avatarUrl}
         alt={`${client.name} channel profile`}
-        className="mb-[30px] h-[168px] w-[168px] rounded-full object-cover outline outline-1 outline-white outline-offset-[3px]"
+        className="mb-4 h-24 w-24 rounded-full object-cover outline outline-1 outline-white outline-offset-[3px] sm:mb-[30px] sm:h-[168px] sm:w-[168px]"
       />
-      <h3 className="font-display text-3xl font-semibold text-foreground">
+      <h3 className="font-display text-[clamp(1rem,5vw,1.875rem)] font-semibold text-foreground">
         {client.name}
       </h3>
-      <p className="mt-3 text-[21px] text-muted-foreground">{subscriberLabel}</p>
+      <p className="mt-2 text-sm text-muted-foreground sm:mt-3 sm:text-[21px]">
+        {subscriberLabel}
+      </p>
       {client.description && (
-        <p className="mt-[30px] text-[21px] leading-relaxed text-muted-foreground">
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:mt-[30px] sm:text-[21px]">
           {client.description}
         </p>
       )}
@@ -90,14 +92,14 @@ export function ClientsSection() {
   return (
     <section
       id="clients"
-      className="clients-section border-t border-white/10 py-24 md:py-32"
+      className="clients-section py-16 md:py-24 lg:py-32"
     >
       <Reveal className="mx-auto max-w-7xl px-6 lg:px-20">
-        <div className="mb-14 text-center">
+        <div className="mb-10 text-center md:mb-14">
           <p className="mb-6 font-display text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
             Clients
           </p>
-          <h2 className="mx-auto max-w-5xl font-display text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-foreground md:text-5xl lg:text-6xl">
+          <h2 className="mx-auto max-w-5xl font-display text-[clamp(1.875rem,5vw,3.75rem)] font-normal leading-[1.1] tracking-[-0.02em] text-foreground">
             Channels I&apos;ve worked with
           </h2>
         </div>

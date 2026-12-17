@@ -88,7 +88,7 @@ function VideoGrid({ videos }: { videos: typeof listOneVideos }) {
           <div className="space-y-1">
             <h3
               className={cn(
-                'font-medium text-foreground text-2xl md:text-3xl',
+                'font-medium text-foreground text-[clamp(1.25rem,3vw,1.875rem)]',
               )}
             >
               {video.title}
@@ -172,100 +172,80 @@ export function VideoShowcase() {
   return (
     <section
       id="portfolio"
-      className="border-t border-white/0 py-24 md:py-32"
+      className="py-16 md:py-24 lg:py-32"
     >
-      <Reveal className="mx-auto max-w-7xl px-6 lg:px-20">
-        <div className="grid grid-cols-1 items-start gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8">
-          <div className="mb-4 xl:mb-0">
-            <h2 className="font-display text-6xl font-normal tracking-[0.02em] text-foreground md:text-7xl xl:text-6xl">
-              Main work
-            </h2>
-            <section className="mt-30" aria-live="polite">
-              <h3 className="mb-4 font-display text-xl rgb(61, 61, 61) font-semibold  text-muted-foreground">
-                Details
-              </h3>
-              <ul
+      <Reveal className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-20">
+        <div className="relative left-1/2 mx-auto min-w-0 w-[calc(100vw-1rem)] max-w-5xl -translate-x-1/2 sm:left-auto sm:w-full sm:translate-x-0">
+          <h2 className="mb-6 text-center font-display text-[clamp(2rem,7vw,4.5rem)] font-normal tracking-[0.02em] text-foreground">
+            Main work
+          </h2>
+
+          <div
+            className={cn(
+              'relative overflow-hidden rounded-2xl bg-card',
+              trackPhase === 'idle'
+                ? 'opacity-100 transition-opacity duration-300 ease-in-out'
+                : 'pointer-events-none opacity-0 transition-none',
+            )}
+          >
+            <div className="relative aspect-video min-h-[200px] w-full min-w-0">
+              <CustomVideoPlayer
                 key={selectedVideo.id}
-                className="list-disc space-y-2 pl-5 text-sm text-muted-foreground marker:text-primary"
-              >
-                {selectedVideo.details?.map((detail) => (
-                  <li key={detail}>{detail}</li>
-                ))}
-              </ul>
-            </section>
+                src={selectedVideo.videoSrc}
+                poster={selectedVideo.thumbnail}
+                title={selectedVideo.title}
+                className="absolute inset-0 h-full w-full"
+              />
+            </div>
           </div>
 
-          <div className="mb-16 min-w-0 xl:mb-0">
-            <div className="relative mx-auto max-w-5xl px-8">
-              <button
-                type="button"
-                aria-label="Vídeo anterior"
-                onClick={() => selectRelativeVideo(-1)}
-                disabled={isTransitioning}
-                className="absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-background/80 text-foreground transition-colors hover:bg-white/15 disabled:pointer-events-none disabled:opacity-50"
-              >
-                <ChevronLeft aria-hidden="true" className="h-5 w-5" />
-              </button>
-
-              <div className="overflow-hidden">
-                <div
-                  onTransitionEnd={handleTrackTransitionEnd}
-                  style={{ transform: `translateX(${trackTranslateX})` }}
-                  className={cn(
-                    'flex w-[180%] items-center',
-                    trackPhase === 'reset'
-                      ? 'transition-none'
-                      : 'transition-transform duration-500 ease-in-out',
-                  )}
-                >
-                  {thumbnailSlots.map(({ offset, video }) => (
-                    <div key={offset} className="w-[11.111111%] shrink-0 px-1 sm:px-2">
-                      <ThumbnailButton
-                        video={video}
-                        active={offset === activeThumbnailOffset}
-                        onClick={() => selectRelativeVideo(offset)}
-                        disabled={isTransitioning || offset < -2 || offset > 2}
-                        animateScale={trackPhase !== 'reset'}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <button
-                type="button"
-                aria-label="Próximo vídeo"
-                onClick={() => selectRelativeVideo(1)}
-                disabled={isTransitioning}
-                className="absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-background/80 text-foreground transition-colors hover:bg-white/15 disabled:pointer-events-none disabled:opacity-50"
-              >
-                <ChevronRight aria-hidden="true" className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div
-              className={cn(
-                'mx-auto mt-8 max-w-5xl',
-                trackPhase === 'idle'
-                  ? 'opacity-100 transition-opacity duration-300 ease-in-out'
-                  : 'pointer-events-none opacity-0 transition-none',
-              )}
+          <div className="relative mt-6 px-6 sm:mt-8 sm:px-8">
+            <button
+              type="button"
+              aria-label="Vídeo anterior"
+              onClick={() => selectRelativeVideo(-1)}
+              disabled={isTransitioning}
+              className="absolute left-0 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-background/80 text-foreground transition-colors hover:bg-white/15 disabled:pointer-events-none disabled:opacity-50 sm:h-10 sm:w-10"
             >
+              <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+            </button>
+
+            <div className="overflow-hidden">
               <div
-                className="relative aspect-video overflow-hidden rounded-2xl bg-card"
+                onTransitionEnd={handleTrackTransitionEnd}
+                style={{ transform: `translateX(${trackTranslateX})` }}
+                className={cn(
+                  'flex w-[300%] items-center md:w-[180%]',
+                  trackPhase === 'reset'
+                    ? 'transition-none'
+                    : 'transition-transform duration-500 ease-in-out',
+                )}
               >
-                <CustomVideoPlayer
-                  key={selectedVideo.id}
-                  src={selectedVideo.videoSrc}
-                  poster={selectedVideo.thumbnail}
-                  title={selectedVideo.title}
-                  className="absolute inset-0 h-full w-full"
-                />
+                {thumbnailSlots.map(({ offset, video }) => (
+                  <div key={offset} className="w-[11.111111%] shrink-0 px-1 sm:px-2">
+                    <ThumbnailButton
+                      video={video}
+                      active={offset === activeThumbnailOffset}
+                      onClick={() => selectRelativeVideo(offset)}
+                      disabled={isTransitioning || offset < -2 || offset > 2}
+                      animateScale={trackPhase !== 'reset'}
+                    />
+                  </div>
+                ))}
               </div>
             </div>
+
+            <button
+              type="button"
+              aria-label="Próximo vídeo"
+              onClick={() => selectRelativeVideo(1)}
+              disabled={isTransitioning}
+              className="absolute right-0 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-background/80 text-foreground transition-colors hover:bg-white/15 disabled:pointer-events-none disabled:opacity-50 sm:h-10 sm:w-10"
+            >
+              <ChevronRight aria-hidden="true" className="h-5 w-5" />
+            </button>
           </div>
         </div>
-
       </Reveal>
     </section>
   )

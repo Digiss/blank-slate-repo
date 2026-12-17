@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -20,6 +20,57 @@ type CustomVideoPlayerProps = {
 }
 
 const MOCK_YOUTUBE_URL = 'https://www.youtube.com/embed/eKs5x77twE0?si=XGPseK-FfxlXWv97'
+
+function YouTubeEmbed({ src, title }: { src: string; title?: string }) {
+  const iframeRef = useRef<HTMLIFrameElement>(null)
+  const [isReady, setIsReady] = useState(false)
+  const [hasStarted, setHasStarted] = useState(false)
+  const embedUrl = new URL(src)
+  embedUrl.searchParams.set('enablejsapi', '1')
+
+  const handlePlay = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation()
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
+      embedUrl.origin,
+    )
+    setHasStarted(true)
+  }
+
+  return (
+    <div className="absolute inset-0 grid place-items-center">
+      <iframe
+        ref={iframeRef}
+        width={1280}
+        height={720}
+        src={embedUrl.toString()}
+        title={title ? `YouTube: ${title}` : 'Vídeo do YouTube'}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+        onLoad={() => setIsReady(true)}
+        className="h-[190%] w-[190%] border-0 sm:h-full sm:w-full"
+      />
+      {isReady && !hasStarted && (
+        <button
+          type="button"
+          aria-label="Assistir vídeo"
+          title="Assistir vídeo"
+          onClick={handlePlay}
+          className="absolute left-1/2 top-1/2 z-10 flex h-16 w-24 -translate-x-1/2 -translate-y-1/2 scale-[1.4] items-center justify-center rounded-xl bg-[#f00] text-white transition-colors hover:bg-[#cc0000] active:bg-[#b30000] sm:hidden"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="h-8 w-8 fill-current"
+          >
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+      )}
+    </div>
+  )
+}
 
 export function CustomVideoPlayer({
   src,
@@ -138,14 +189,7 @@ export function CustomVideoPlayer({
       )}
     >
       {shouldUseYoutubeEmbed ? (
-        <iframe
-          src={youtubeEmbedSrc}
-          title={title ? `YouTube: ${title}` : 'Vídeo do YouTube'}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-          className="absolute inset-0 h-full w-full border-0"
-        />
+        <YouTubeEmbed src={youtubeEmbedSrc} title={title} />
       ) : (
         <video
           ref={videoRef}

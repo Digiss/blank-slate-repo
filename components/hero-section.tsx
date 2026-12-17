@@ -17,7 +17,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[85vh] items-end overflow-hidden pb-30 pt-32 lg:pt-40"
+      className="relative isolate flex min-h-[85vh] items-end overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-32 lg:pb-30 lg:pt-40"
     >
       <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none">
         <video
@@ -36,7 +36,7 @@ export function HeroSection() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-1 lg:px-20">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-4 sm:px-6 lg:px-20">
         <Reveal className="w-full">
           <div className="w-full items-center justify-items-center gap-8 text-center">
             <div
@@ -49,12 +49,14 @@ export function HeroSection() {
                 Video editing for creators
               </p>
 
-              <h1 className="font-cardo whitespace-nowrap mb-40 text-large font-normal leading-[0.95] tracking-[-0.03em] text-foreground sm:text-7xl md:text-6xl lg:text-[100px]">
-                Videos that{' '}
-                <span className="text-[100px] hero-glow-word text-red-500 drop-shadow-[0_0_10px_#840004] [text-shadow:0_0_5px_#ff4d4d]">
+              <h1 className="font-cardo mb-16 text-[clamp(3.75rem,9vw,6.25rem)] font-normal leading-[0.95] tracking-[-0.03em] text-foreground sm:mb-28 sm:text-[clamp(2.5rem,9vw,6.25rem)] lg:mb-40">
+                <span className="block sm:inline">Videos</span>{' '}
+                <span className="block sm:inline">that</span>{' '}
+                <span className="hero-glow-word block text-red-500 drop-shadow-[0_0_10px_#840004] [text-shadow:0_0_5px_#ff4d4d] sm:inline">
                   hook
                 </span>{' '}
-                the audience.
+                <span className="block sm:inline">the</span>{' '}
+                <span className="block sm:inline">audience.</span>
               </h1>
 
               <div  

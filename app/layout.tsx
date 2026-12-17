@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Cardo, Roboto } from 'next/font/google'
+import { Cardo, Montserrat } from 'next/font/google'
 import './globals.css'
 
 const cardo = Cardo({
@@ -9,10 +9,10 @@ const cardo = Cardo({
   variable: '--font-cardo',
 })
 
-const roboto = Roboto({
+const montserrat = Montserrat({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '700'],
-  variable: '--font-roboto',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-montserrat',
 })
 
 export const metadata: Metadata = {
@@ -33,8 +33,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`dark ${cardo.variable} ${roboto.variable}`}>
-      <body className="bg-background text-foreground antialiased">
+    <html lang="en" className={`dark ${cardo.variable} ${montserrat.variable}`}>
+      <body className="bg-background font-sans text-foreground antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

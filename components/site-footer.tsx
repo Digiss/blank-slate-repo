@@ -10,13 +10,13 @@ const socialLinks = [
 export function SiteFooter() {
   return (
     <>
-      <section id="contato" className="border-t border-white/10 py-24 md:py-32">
+      <section id="contato" className="py-16 md:py-24 lg:py-32">
         <Reveal className="mx-auto max-w-7xl px-6 lg:px-20">
           <div className="max-w-4xl">
             <p className="mb-6 font-display text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
               Contact
             </p>
-            <h2 className="font-cardo mb-12 text-5xl font-bold leading-[0.9] tracking-[-0.03em] text-foreground md:text-7xl lg:text-8xl">
+            <h2 className="font-cardo mb-12 text-[clamp(2.5rem,7vw,6rem)] font-bold leading-[0.9] tracking-[-0.03em] text-foreground">
               Let’s build
               <br />
               something together.
@@ -25,7 +25,7 @@ export function SiteFooter() {
              Tell me about your project, your goals, and lets see how we can achieve them.  
             </p>
 
-           <div className="mb-20">
+           <div>
             <p className="mb-6 font-display text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
               Get in touch
             </p>
@@ -42,7 +42,7 @@ export function SiteFooter() {
                 border border-white/20
                 bg-white
                 px-8 py-4
-                font-['Montserrat'] text-lg font-semibold
+                font-sans text-lg font-semibold
                 text-[#0A0000]
                 shadow-[0_8px_32px_rgba(0,0,0,0.18)]
                 transition-all duration-300
@@ -67,7 +67,7 @@ export function SiteFooter() {
                 border border-white/20
                 bg-white
                 px-8 py-4
-                font-['Montserrat'] text-lg font-semibold
+                font-sans text-lg font-semibold
                 text-[#0A0000]
                 shadow-[0_8px_32px_rgba(0_8px_32px_rgba(0,0,0,0.18))]
                 transition-all duration-300
@@ -86,9 +86,9 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="mx-auto flex max-w-7xl flex-col items-center text-center">
+          <div className="mx-auto mt-10 flex w-full max-w-7xl flex-col items-center text-center">
             <div className="flex flex-col items-center gap-8">
-              <div className="mt-[-143px] ml-[300px] flex flex-col items-center gap-3 sm:flex-row">
+              <div className="flex flex-col items-center gap-3 sm:flex-row">
                 <a
                   href="https://x.com/Digisssseditor"
                   target="_blank"
@@ -98,8 +98,8 @@ export function SiteFooter() {
                     rounded-full
                     border border-white/20
                     bg-white/5
-                    px-10 py-4
-                    font-['Montserrat'] text-2xl font-semibold
+                    px-6 py-3
+                    font-sans text-lg font-semibold
                     text-white
                     backdrop-blur-xl
                     shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_8px_32px_rgba(0,0,0,0.18)]
@@ -108,6 +108,7 @@ export function SiteFooter() {
                     hover:border-white/30
                     hover:scale-[1.03]
                     active:scale-[0.98]
+                    sm:px-10 sm:py-4 sm:text-2xl
                   "
                 >
                   DM me on <span className="text-2xl font-bold">𝕏</span>
